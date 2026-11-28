@@ -218,9 +218,9 @@ window.Quarto = {
 </header>
 
 
-<p>This notebook shows common dimensions of SS Swagelok tubing and estimates steady-state heat conducted down the length of a 316 stainless steel tube, from a warm end to a cold end. Often times in cryogenic gas systems, SS tubing is used to traverse a cryostat from room temperature down to cryogenic temperatures. Estimating the heat load can be useful to figure out if you need more tubing length or a smaller diameter to reduce heat loads on the cryostat, or if you need more tubing volume you can figure out how much additional heat load you might apply to the cryostat.</p>
+<p>This notebook shows common dimensions of SS Swagelok tubing and estimates steady-state heat conducted down the length of a 316 stainless steel tube, from a warm end to a cold end. Often times in cryogenic gas systems, SS tubing is used to traverse a cryostat from room temperature down to cryogenic temperatures. Estimating the heat load can be useful to figure out if you need more tubing length or a smaller diameter to reduce heat loads on the cryostat, or if you need more tubing volume you can figure out how much additional heat load you might apply to the cryostat. For this dataset I have only included Swagelok sizes that I commonly use. There are odd sizes between what are presented below, like 3/16” and 5/16” OD tubing.</p>
 <p>Here we use the NIST cryogenic thermal-conductivity curve fit for the specific metal. <a href="https://trc.nist.gov/cryogenics/index.html"><strong>NIST</strong></a> has some great publications and a resources on cryogenic properties of common materials. Solids are accessible on the website, and liquids/gases can be accessed through the RefProp software package, which is similar to <a href="https://coolprop.org/"><strong>CoolProp</strong></a>.</p>
-<div id="169cc25b-fc60-442c-831d-3f6afa66bdc3" class="cell" data-execution_count="65">
+<div id="169cc25b-fc60-442c-831d-3f6afa66bdc3" class="cell" data-execution_count="15">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">#Load all of the libraries</span></span>
@@ -235,7 +235,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="tubing-geometric-data">1. Tubing Geometric Data</h2>
 <p>Often times, when designing or operating low volume gas handling systems, knowing the volume per unit length of tube can be useful. This section reads the tubing data for Swagelok 316SS tubing (<a href="https://www.swagelok.com/downloads/webcatalogs/en/ms-01-107.pdf">Table 3 - Fractional Stainless Steel Seamless Tubing</a>), adds tubing volume (cc) per inch length and inch length per unit volume (cc). Calcuating volume (cc) per inch length is as simple as multiplying the tube cross-section by the unit conversion cubed.<br>
 <span class="math display">\[\frac{Vol [cc]}{Len [in]} = \frac{\pi \cdot (OD[in] - 2*thk[in])^2}{4} \cdot (2.54\frac{[cm]}{[in]})^3\]</span></p>
-<div id="cc86c2a9-fee6-4d82-b0db-898670bc0a1a" class="cell" data-execution_count="66">
+<div id="cc86c2a9-fee6-4d82-b0db-898670bc0a1a" class="cell" data-execution_count="16">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction</span>
@@ -250,7 +250,7 @@ window.Quarto = {
 <span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>tubes[(<span class="st">"Ax_metal"</span>,<span class="st">"in^2"</span>)] <span class="op">=</span> np.pi<span class="op">/</span><span class="dv">4</span><span class="op">*</span>(tubes[(<span class="st">"OD"</span>,<span class="st">"in"</span>)]<span class="op">**</span><span class="dv">2</span> <span class="op">-</span> tubes[(<span class="st">"ID"</span>,<span class="st">"in"</span>)]<span class="op">**</span><span class="dv">2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<div id="49726b5d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;panel-layout&quot;,&quot;value&quot;:{&quot;height&quot;:470,&quot;visible&quot;:true,&quot;width&quot;:100}}" data-execution_count="67">
+<div id="49726b5d" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;panel-layout&quot;,&quot;value&quot;:{&quot;height&quot;:470,&quot;visible&quot;:true,&quot;width&quot;:100}}" data-execution_count="17">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="co"># NIST Type 316 stainless steel thermal conductivity coefficients</span></span>
@@ -284,7 +284,7 @@ window.Quarto = {
 <li><code>tube_length_m</code>: axial length between the warm and cold ends, metres</li>
 <li><code>T_warm_K</code>, <code>T_cold_K</code>: temperatures at the two ends, kelvin</li>
 </ul>
-<div id="fc33fce4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;panel-layout&quot;,&quot;value&quot;:{&quot;height&quot;:730,&quot;visible&quot;:true,&quot;width&quot;:100}}" data-execution_count="68">
+<div id="fc33fce4" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;panel-layout&quot;,&quot;value&quot;:{&quot;height&quot;:730,&quot;visible&quot;:true,&quot;width&quot;:100}}" data-execution_count="18">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="co"># -------- USER INPUTS: EDIT THESE VALUES --------</span></span>
@@ -335,7 +335,7 @@ window.Quarto = {
 </ul>
 <p>The integral is evaluated numerically. The reported heat leak is positive in magnitude, flowing from the warm end toward the cold end.</p>
 <p>The heat leak below is presented per unit length of tubing in centimeters and inches. Recall that the heat flow in this condition scales inversely with length, so the heat leak through a tube of known length will be the table value divided by the acutal tube length in the correct units.</p>
-<div id="3032ac9e-6339-4441-85bb-cd7a2723072e" class="cell" data-execution_count="69">
+<div id="3032ac9e-6339-4441-85bb-cd7a2723072e" class="cell" data-execution_count="19">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> calculate_tubing_heat_leak(</span>
@@ -420,7 +420,7 @@ window.Quarto = {
 <span id="cb5-80"><a href="#cb5-80" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb5-81"><a href="#cb5-81" aria-hidden="true" tabindex="-1"></a>tubes_results</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="69">
+<div class="cell-output cell-output-display" data-execution_count="19">
 <div>
 
 
@@ -511,33 +511,6 @@ window.Quarto = {
 </tr>
 <tr class="even">
 <th data-quarto-table-cell-role="th">7</th>
-<td>3/16</td>
-<td>0.028</td>
-<td>0.222558</td>
-<td>4.493218</td>
-<td>1.279138</td>
-<td>0.503598</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">8</th>
-<td>3/16</td>
-<td>0.035</td>
-<td>0.177692</td>
-<td>5.627730</td>
-<td>1.566668</td>
-<td>0.616798</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">9</th>
-<td>3/16</td>
-<td>0.049</td>
-<td>0.103095</td>
-<td>9.699803</td>
-<td>2.103022</td>
-<td>0.827961</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">10</th>
 <td>1/4</td>
 <td>0.028</td>
 <td>0.484389</td>
@@ -545,8 +518,8 @@ window.Quarto = {
 <td>1.739923</td>
 <td>0.685009</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">11</th>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">8</th>
 <td>1/4</td>
 <td>0.035</td>
 <td>0.417000</td>
@@ -554,8 +527,8 @@ window.Quarto = {
 <td>2.142649</td>
 <td>0.843563</td>
 </tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">12</th>
+<tr class="even">
+<th data-quarto-table-cell-role="th">9</th>
 <td>1/4</td>
 <td>0.049</td>
 <td>0.297357</td>
@@ -563,8 +536,8 @@ window.Quarto = {
 <td>2.909395</td>
 <td>1.145431</td>
 </tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">13</th>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">10</th>
 <td>1/4</td>
 <td>0.065</td>
 <td>0.185333</td>
@@ -572,35 +545,8 @@ window.Quarto = {
 <td>3.722482</td>
 <td>1.465544</td>
 </tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">14</th>
-<td>5/16</td>
-<td>0.035</td>
-<td>0.756858</td>
-<td>1.321251</td>
-<td>2.71863</td>
-<td>1.070327</td>
-</tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">15</th>
-<td>5/16</td>
-<td>0.049</td>
-<td>0.592169</td>
-<td>1.688707</td>
-<td>3.715768</td>
-<td>1.462901</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">16</th>
-<td>5/16</td>
-<td>0.065</td>
-<td>0.428664</td>
-<td>2.332831</td>
-<td>4.792161</td>
-<td>1.886678</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">17</th>
+<th data-quarto-table-cell-role="th">11</th>
 <td>3/8</td>
 <td>0.035</td>
 <td>1.197266</td>
@@ -609,7 +555,7 @@ window.Quarto = {
 <td>1.297091</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">18</th>
+<th data-quarto-table-cell-role="th">12</th>
 <td>3/8</td>
 <td>0.049</td>
 <td>0.987531</td>
@@ -618,7 +564,7 @@ window.Quarto = {
 <td>1.780371</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">19</th>
+<th data-quarto-table-cell-role="th">13</th>
 <td>3/8</td>
 <td>0.065</td>
 <td>0.772544</td>
@@ -627,7 +573,7 @@ window.Quarto = {
 <td>2.307811</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">20</th>
+<th data-quarto-table-cell-role="th">14</th>
 <td>3/8</td>
 <td>0.083</td>
 <td>0.562191</td>
@@ -636,7 +582,7 @@ window.Quarto = {
 <td>2.869461</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">21</th>
+<th data-quarto-table-cell-role="th">15</th>
 <td>1/2</td>
 <td>0.035</td>
 <td>2.379731</td>
@@ -645,7 +591,7 @@ window.Quarto = {
 <td>1.750619</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">22</th>
+<th data-quarto-table-cell-role="th">16</th>
 <td>1/2</td>
 <td>0.049</td>
 <td>2.079903</td>
@@ -654,7 +600,7 @@ window.Quarto = {
 <td>2.41531</td>
 </tr>
 <tr class="even">
-<th data-quarto-table-cell-role="th">23</th>
+<th data-quarto-table-cell-role="th">17</th>
 <td>1/2</td>
 <td>0.065</td>
 <td>1.761954</td>
@@ -663,94 +609,13 @@ window.Quarto = {
 <td>3.150078</td>
 </tr>
 <tr class="odd">
-<th data-quarto-table-cell-role="th">24</th>
+<th data-quarto-table-cell-role="th">18</th>
 <td>1/2</td>
 <td>0.083</td>
 <td>1.435767</td>
 <td>0.696492</td>
 <td>10.020225</td>
 <td>3.944971</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">25</th>
-<td>5/8</td>
-<td>0.049</td>
-<td>3.574475</td>
-<td>0.279761</td>
-<td>7.747635</td>
-<td>3.05025</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">26</th>
-<td>5/8</td>
-<td>0.065</td>
-<td>3.153562</td>
-<td>0.317102</td>
-<td>10.140556</td>
-<td>3.992345</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">27</th>
-<td>5/8</td>
-<td>0.083</td>
-<td>2.711542</td>
-<td>0.368794</td>
-<td>12.75202</td>
-<td>5.02048</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">28</th>
-<td>5/8</td>
-<td>0.095</td>
-<td>2.435396</td>
-<td>0.410611</td>
-<td>14.445602</td>
-<td>5.687245</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">29</th>
-<td>3/4</td>
-<td>0.049</td>
-<td>5.471246</td>
-<td>0.182774</td>
-<td>9.360381</td>
-<td>3.68519</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">30</th>
-<td>3/4</td>
-<td>0.065</td>
-<td>4.947370</td>
-<td>0.202128</td>
-<td>12.279914</td>
-<td>4.834612</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">31</th>
-<td>3/4</td>
-<td>0.083</td>
-<td>4.389517</td>
-<td>0.227816</td>
-<td>15.483816</td>
-<td>6.09599</td>
-</tr>
-<tr class="odd">
-<th data-quarto-table-cell-role="th">32</th>
-<td>3/4</td>
-<td>0.095</td>
-<td>4.036148</td>
-<td>0.247761</td>
-<td>17.572355</td>
-<td>6.91825</td>
-</tr>
-<tr class="even">
-<th data-quarto-table-cell-role="th">33</th>
-<td>3/4</td>
-<td>0.109</td>
-<td>3.642624</td>
-<td>0.274527</td>
-<td>19.961064</td>
-<td>7.858686</td>
 </tr>
 </tbody>
 </table>
@@ -763,7 +628,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="axial-temperature-profile">4. Axial temperature profile</h2>
 <p>For steady axial conduction with no heat entering or leaving the tube along its length, the heat rate is constant. The temperature profile is generally nonlinear because (k) changes with temperature.</p>
 <p>The profile below is calculated by inverting the cumulative integral of (k(T)).</p>
-<div id="ae92db4c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;panel-layout&quot;,&quot;value&quot;:{&quot;height&quot;:730.000244140625,&quot;visible&quot;:true,&quot;width&quot;:100}}" data-execution_count="70">
+<div id="ae92db4c" class="cell" data-quarto-private-1="{&quot;key&quot;:&quot;panel-layout&quot;,&quot;value&quot;:{&quot;height&quot;:730.000244140625,&quot;visible&quot;:true,&quot;width&quot;:100}}" data-execution_count="20">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>n_points <span class="op">=</span> <span class="dv">200</span></span>
@@ -803,9 +668,8 @@ window.Quarto = {
 </section>
 <section id="design-map" class="level2">
 <h2 class="anchored" data-anchor-id="design-map">5. Design Map</h2>
-<p>We can now generate a 2D design map where we plot the tube size against the heat flux per inch of length. Remember that the heat flux varies inversely with the length, so one can scale this map to any length of tube. The contour lines represent lines of constant flux, and the non-smooth nature is strictly because the 2D plot is designed around the discrete tube sizes. To smooth this out we could make a uniformly spaced y-axis and place the labels appropriately, but one would have to deal with overlapping labels where tube cross-sections are quite close between sizes. You will notice that the OD of the tubes isn’t grouped together on the y-axis and that is because the sizes are ordered by the cross-section of the tubing. For example, the 3/8” OD - 0.035” wall has <em>less</em> metal cross-section than the 1/4” - 0.065” wall tube.</p>
-<p>Note: I’ve also constrained the plot to sizes of 3/8” OD and less.</p>
-<div id="c8c6297d-fd2c-4b8b-85de-c78661757ee1" class="cell" data-execution_count="72">
+<p>We can now generate a 2D design map where we plot the tube size against the heat flux per inch of length. Remember that the heat flux varies inversely with the length, so one can scale this map to any length of tube. The contour lines represent lines of constant flux, and the non-smooth nature is strictly because the 2D plot is designed around the discrete tube sizes. To smooth this out we could make a uniformly spaced y-axis and place the labels appropriately, but one would have to deal with overlapping labels where tube cross-sections are quite close between sizes. You will notice that the OD of the tubes isn’t grouped together on the y-axis and that is because the sizes are ordered by the cross-section of the tubing. For example, the 3/8” OD - 0.035” wall has <em>less</em> metal cross-section than the 1/4” - 0.065” wall tube. One can also gauge the relative different between tube size conduction cross-sections by observing the angle of the contour line between sizes. If two tubes have the same conduction cross-section, the contour line will be vertical.</p>
+<div id="c8c6297d-fd2c-4b8b-85de-c78661757ee1" class="cell" data-execution_count="21">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> fractions <span class="im">import</span> Fraction</span>
@@ -878,7 +742,7 @@ window.Quarto = {
 <span id="cb7-68"><a href="#cb7-68" aria-hidden="true" tabindex="-1"></a>    valid_mask <span class="op">=</span> od_parsed.notna() <span class="op">&amp;</span> id_parsed.notna() <span class="op">&amp;</span> (od_parsed <span class="op">&gt;</span> id_parsed)</span>
 <span id="cb7-69"><a href="#cb7-69" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb7-70"><a href="#cb7-70" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Optional upper bounds (with 1e-6 tolerance for exact float matches like 0.375 and 0.035)</span></span>
-<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>    valid_mask <span class="op">&amp;=</span> od_parsed <span class="op">&lt;=</span> (<span class="bu">float</span>(<span class="fl">0.375</span>) <span class="op">+</span> <span class="fl">1e-6</span>)</span>
+<span id="cb7-71"><a href="#cb7-71" aria-hidden="true" tabindex="-1"></a>    valid_mask <span class="op">&amp;=</span> od_parsed <span class="op">&lt;=</span> (<span class="bu">float</span>(<span class="fl">0.75</span>) <span class="op">+</span> <span class="fl">1e-6</span>)</span>
 <span id="cb7-72"><a href="#cb7-72" aria-hidden="true" tabindex="-1"></a>    <span class="co"># valid_mask &amp;= wall_parsed &lt;= (float(max_wall_in) + 1e-6)</span></span>
 <span id="cb7-73"><a href="#cb7-73" aria-hidden="true" tabindex="-1"></a>    </span>
 <span id="cb7-74"><a href="#cb7-74" aria-hidden="true" tabindex="-1"></a>    od_in <span class="op">=</span> od_parsed[valid_mask].to_numpy(dtype<span class="op">=</span><span class="bu">float</span>)</span>

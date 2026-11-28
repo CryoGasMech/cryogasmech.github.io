@@ -229,7 +229,7 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="load-database">1.0 Load Database</h2>
 <p>To use the database, one needs to import the database using <strong>from materials import DATABASE</strong>, and your python path will need to contain the location of the materials folder. If it doesn’t, you can check the path and add it which is what I have done below. The DATABASE is a dictionary list that maps the key names to the objects. When the materials folder is entered by the script to find each material, __init.py__ is automatically loaded and the DATABASE dictionary is read into the code at that point. That is the point when all of the material objects get instantiated and can be used.</p>
 <p>To get the list of materials in the database you can use <strong>print(DATABASE.keys())</strong>.</p>
-<div id="2c65afa3-bcf6-4c54-88ee-4fbc2ea466c9" class="cell" data-execution_count="8">
+<div id="2c65afa3-bcf6-4c54-88ee-4fbc2ea466c9" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> sys</span>
@@ -255,13 +255,13 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="access-material">2.0 Access Material</h2>
 <p>Now that the database is loaded, one can index through it to get properties or single out individual materials. Here we will load copper RRR-50 as “copper”.</p>
 <p>One of the class functions that exists is <strong>summary_at_standard_temps()</strong>, which prints the thermal conductivity, elastic modulus, and integrated thermal expansion at LHe, LN, and Room temperatures.</p>
-<div id="9a915c35-7b60-4830-b5f8-3fbf68eabd70" class="cell" data-execution_count="9">
+<div id="9a915c35-7b60-4830-b5f8-3fbf68eabd70" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>copper <span class="op">=</span> DATABASE[<span class="st">"Copper-RRR50"</span>]</span>
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>copper.summary_at_standard_temps()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
-<div class="cell-output cell-output-display" data-execution_count="9">
+<div class="cell-output cell-output-display" data-execution_count="2">
 <pre><code>{'4.2K (LHe)': {'Thermal Conductivity (W/m-K)': 334.347,
   'Elastic Modulus (GPa)': 136.998,
   'Thermal Expansion Integral (m/m)': -0.003},
@@ -281,7 +281,7 @@ window.Quarto = {
 <p>The coefficients are transcribed from the NIST curve fits and need to include the valid temperature ranges of the function fit.</p>
 <p>To loop over multiple materials, use a for-loop in the DATABASE items. The items() method returns the key name and value from the dictionary list, so you can use both in the for-loop to address the object properties and write the key name to the plots legend. Below we show thermal conductivity and integrated thermal expansion.</p>
 <p>Note: Using the try/except call on the loop allows us to skip materials that don’t have that particular property defined without getting errors that stop the code. In the except definition we could also print a warning that shows what materials are missing. Notice that thermal expansion and elastic modulus have less materials as compared to thermal conductivity. That is because the data is missing from the NIST database. Overtime, other correlations or look-up tables can be added to fill this out.</p>
-<div id="f60107b6-0e20-4cf6-b411-cd1747045020" class="cell" data-execution_count="10">
+<div id="f60107b6-0e20-4cf6-b411-cd1747045020" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
@@ -319,24 +319,43 @@ window.Quarto = {
 </section>
 <section id="thermal-expansion" class="level3">
 <h3 class="anchored" data-anchor-id="thermal-expansion">2.2 Thermal Expansion</h3>
-<div id="9b00464d-3f81-44a6-ba4c-635a6ec07d5e" class="cell" data-execution_count="11">
+<p>Note that some materials abruptly flatten off at low temperatures. This is typically where the model or data limits exist, and the linear thermal expansion coefficient is assumed to be zero. Therefore the integrated themal expansion/contraction is constant below this value.</p>
+<div id="9b00464d-3f81-44a6-ba4c-635a6ec07d5e" class="cell" data-execution_count="50">
 <details class="code-fold">
 <summary>Code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, mat <span class="kw">in</span> DATABASE.items():</span>
-<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
-<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        delLoverL <span class="op">=</span> mat.thermal_expansion_integral(T_range)</span>
-<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        plt.plot(T_range, delLoverL, label<span class="op">=</span>name, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
-<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span>:</span>
-<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
-<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>plt.xlabel(<span class="st">"Temperature (K)"</span>)</span>
-<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>plt.ylabel(<span class="st">"Integrated Thermal Expansion (m/m)"</span>)</span>
-<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>plt.title(<span class="st">"Cryogenic Comparison"</span>)</span>
-<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>plt.legend()</span>
-<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>plt.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">"both"</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
-<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>ax1 <span class="op">=</span> plt.subplot(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">1</span>)</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>ax2 <span class="op">=</span> plt.subplot(<span class="dv">1</span>,<span class="dv">2</span>,<span class="dv">2</span>,sharex<span class="op">=</span>ax1)</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>fig <span class="op">=</span> plt.gcf()</span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>fig.set_size_inches(<span class="dv">12</span>,<span class="dv">5</span>)</span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>index <span class="op">=</span> <span class="dv">0</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> name, mat <span class="kw">in</span> DATABASE.items():</span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">try</span>:</span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>        delLoverL <span class="op">=</span> mat.thermal_expansion_integral(T_range)</span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>        <span class="co"># ax1.plot(T_range, delLoverL, label=name, linewidth=1)</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="bu">min</span>(delLoverL) <span class="op">&gt;</span> <span class="op">-</span><span class="fl">0.01</span>:</span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>            index <span class="op">+=</span> <span class="dv">1</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> (index<span class="op">%</span><span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span>):</span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a>                ax1.plot(T_range, delLoverL, label<span class="op">=</span>name, linewidth<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb6-15"><a href="#cb6-15" aria-hidden="true" tabindex="-1"></a>            <span class="cf">else</span>:</span>
+<span id="cb6-16"><a href="#cb6-16" aria-hidden="true" tabindex="-1"></a>                ax1.plot(T_range, delLoverL, label<span class="op">=</span>name, linewidth<span class="op">=</span><span class="dv">1</span>, ls<span class="op">=</span><span class="st">"-"</span>)</span>
+<span id="cb6-17"><a href="#cb6-17" aria-hidden="true" tabindex="-1"></a>        <span class="cf">else</span>:</span>
+<span id="cb6-18"><a href="#cb6-18" aria-hidden="true" tabindex="-1"></a>            ax2.plot(T_range, delLoverL, label<span class="op">=</span>name, linewidth<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb6-19"><a href="#cb6-19" aria-hidden="true" tabindex="-1"></a>    <span class="cf">except</span>:</span>
+<span id="cb6-20"><a href="#cb6-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">continue</span></span>
+<span id="cb6-21"><a href="#cb6-21" aria-hidden="true" tabindex="-1"></a>        </span>
+<span id="cb6-22"><a href="#cb6-22" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-23"><a href="#cb6-23" aria-hidden="true" tabindex="-1"></a>fig.tight_layout()</span>
+<span id="cb6-24"><a href="#cb6-24" aria-hidden="true" tabindex="-1"></a>ax1.set_xlabel(<span class="st">"Temperature (K)"</span>)</span>
+<span id="cb6-25"><a href="#cb6-25" aria-hidden="true" tabindex="-1"></a>ax2.set_xlabel(<span class="st">"Temperature (K)"</span>)</span>
+<span id="cb6-26"><a href="#cb6-26" aria-hidden="true" tabindex="-1"></a>ax1.set_ylabel(<span class="st">"Integrated Thermal Expansion (m/m)"</span>)</span>
+<span id="cb6-27"><a href="#cb6-27" aria-hidden="true" tabindex="-1"></a>ax1.set_title(<span class="st">"Low CTE Materials"</span>)</span>
+<span id="cb6-28"><a href="#cb6-28" aria-hidden="true" tabindex="-1"></a>ax2.set_title(<span class="st">"High CTE Materials"</span>)</span>
+<span id="cb6-29"><a href="#cb6-29" aria-hidden="true" tabindex="-1"></a>ax1.legend()</span>
+<span id="cb6-30"><a href="#cb6-30" aria-hidden="true" tabindex="-1"></a>ax2.legend()</span>
+<span id="cb6-31"><a href="#cb6-31" aria-hidden="true" tabindex="-1"></a>ax1.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">"both"</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb6-32"><a href="#cb6-32" aria-hidden="true" tabindex="-1"></a>ax2.grid(<span class="va">True</span>, which<span class="op">=</span><span class="st">"both"</span>, ls<span class="op">=</span><span class="st">"--"</span>)</span>
+<span id="cb6-33"><a href="#cb6-33" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output cell-output-display">
 <div>
@@ -349,7 +368,7 @@ window.Quarto = {
 </section>
 <section id="elastic-modulus" class="level3">
 <h3 class="anchored" data-anchor-id="elastic-modulus">2.3 Elastic Modulus</h3>
-<div id="bf7c17b3-e4d9-4338-b704-6cfe441ed8bb" class="cell" data-execution_count="12">
+<div id="bf7c17b3-e4d9-4338-b704-6cfe441ed8bb" class="cell" data-execution_count="5">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">8</span>, <span class="dv">5</span>))</span>
